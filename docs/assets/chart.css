@@ -30,4 +30,5 @@
   .hb-chip:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
   [data-dash-source-state=refreshing] { opacity: .5; transition: opacity .3s; }
 .hb-chart.dash-skeleton { display: flex; align-items: center; justify-content: center; color: var(--muted); }
-.hb { --hb-c0: var(--c-claude); --hb-c1: var(--c-google); --hb-c2: var(--c-openai); --hb-c3: var(--c-xai); --hb-c4: var(--c-alibaba); }
+.hb { --hb-c0: var(--c-claude); --hb-c1: var(--c-google); --hb-c2: var(--c-openai); --hb-c3: var(--c-xai); --hb-c4: var(--c-alibaba);
+  --hb-c5: var(--c-deepseek); --hb-c6: var(--c-zai); --hb-c7: var(--c-moonshot); }
