@@ -27,6 +27,8 @@ URL = "https://verso-genealogy.github.io/articles/"
 PROFILE = "https://github.com/dmalch"
 #: The date each article was published.
 PUBLISHED = {"models": date(2026, 11, 23)}
+#: The date an article was last brought up to date, where it was.
+UPDATED = {"models": date(2026, 12, 20)}
 #: Where an article's preview on the home page ends: a line of its own in the article's text.
 CUT = "<!--more-->"
 GOATCOUNTER = "dmalch"   # the site's code at goatcounter.com (<code>.goatcounter.com); empty: no counter on the pages
@@ -55,7 +57,7 @@ LANGS: dict[str, dict] = {
         "site": "Чтение старинных документов моделями", "nav": (("models/", "Какой моделью читать"), ("chart/", "Диаграмма и таблица")),
         "author": "Дмитрий Мальчиков", "license": "https://creativecommons.org/licenses/by/4.0/deed.ru",
         "months": ("января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"),
-        "date": "{day} {month} {year}", "share": "Поделиться", "more": "Читать далее", "other": ("en", "English", "EN"),
+        "date": "{day} {month} {year}", "updated": ", обновлено {day} {month} {year}", "share": "Поделиться", "more": "Читать далее", "other": ("en", "English", "EN"),
         "theme": ("Тема", "Светлая тема", "Темная тема", "Как в системе", "Тема как в системе"),
         "foot": ('Набор взят из корпуса, записи которого хранятся как код. Инструменты для него собраны в библиотеке <a href="{repo}">verso</a>. Исходники сайта: <a href="https://github.com/verso-genealogy/articles">verso-genealogy/articles</a>.',
                  'Текст, диаграммы и данные: © {author}, <a href="{license}" rel="license">CC BY 4.0</a>. Кадры архивных документов в лицензию не входят.'),
@@ -75,7 +77,7 @@ LANGS: dict[str, dict] = {
         "site": "How models read old documents", "nav": (("models/", "Which model to read with"), ("chart/", "Chart and table")),
         "author": "Dmitry Malchikov", "license": "https://creativecommons.org/licenses/by/4.0/",
         "months": ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
-        "date": "{day} {month} {year}", "share": "Share", "more": "Read more", "other": ("ru", "Русский", "RU"),
+        "date": "{day} {month} {year}", "updated": ", updated {day} {month} {year}", "share": "Share", "more": "Read more", "other": ("ru", "Русский", "RU"),
         "theme": ("Theme", "Light theme", "Dark theme", "As the system", "Theme as the system has it"),
         "foot": ('The set comes from a corpus whose records are stored as code. The tools for it are collected in the <a href="{repo}">verso</a> library. The site\'s source: <a href="https://github.com/verso-genealogy/articles">verso-genealogy/articles</a>.',
                  'Text, charts and data: © {author}, <a href="{license}" rel="license">CC BY 4.0</a>. The frames of archival documents are not covered by the licence.'),
@@ -177,6 +179,8 @@ def byline(name: str, slug: str, title: str, lang: str) -> str:
     words = LANGS[lang]
     day = PUBLISHED[name]
     when = words["date"].format(day=day.day, month=words["months"][day.month - 1], year=day.year)
+    if (new := UPDATED.get(name)):
+        when += words["updated"].format(day=new.day, month=words["months"][new.month - 1], year=new.year)
     button = (f'<button type="button" class="share" aria-haspopup="menu" aria-expanded="false" '
               f'data-url="{URL}{words["prefix"]}{slug}/" data-title="{html.escape(title)}">{words["share"]}</button>')
     return (f'<div class="byline"><a class="author" href="{PROFILE}">{GITHUB_MARK}{html.escape(words["author"])}</a>'
@@ -199,6 +203,8 @@ def meta(title: str, description: str, path: str, lang: str, published: date | N
              ("og:image:alt", words["cover_alt"])]
     if published:
         tags.append(("article:published_time", published.isoformat()))
+    if (new := next((d for slug, d in UPDATED.items() if PUBLISHED.get(slug) == published), None)):
+        tags.append(("article:modified_time", new.isoformat()))
     out = "".join(f'<meta property="{k}" content="{html.escape(v)}">\n' for k, v in tags)
     return (out + f'<meta name="description" content="{html.escape(description)}">\n'
             f'<meta name="author" content="{html.escape(words["author"])}">\n<meta name="twitter:card" content="summary_large_image">\n'
