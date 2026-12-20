@@ -45,6 +45,7 @@
   "gemini-helium-medium",
   "gpt-6.3-astra-medium",
   "gpt-6.3-astra-low",
-  "gemini-helium-low"
+  "gemini-helium-low",
+  "gemini-helium-high"
  ]
 }
