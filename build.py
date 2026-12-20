@@ -37,10 +37,13 @@ GITHUB_MARK = ('<svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="
                ' 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46'
                '.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>')
 #: A vendor by the start of a run's name, and its mark: the shape and the colour the chart draws it with.
-VENDORS = (("gemini", "google"), ("gpt", "openai"), ("grok", "xai"), ("qwen", "alibaba"))
+VENDORS = (("gemini", "google"), ("gpt", "openai"), ("grok", "xai"), ("qwen", "alibaba"), ("deepseek", "deepseek"),
+           ("glm", "zai"), ("kimi", "moonshot"))
 MARKS = {"claude": '<circle r="5"/>', "google": '<path d="M0,-5.5L5.5,4.5L-5.5,4.5Z"/>', "openai": '<rect x="-4.5" y="-4.5" width="9" height="9"/>',
-         "xai": '<path d="M0,-5.5L4.5,0L0,5.5L-4.5,0Z"/>', "alibaba": '<path d="M-4.5,-1.5H-1.5V-4.5H1.5V-1.5H4.5V1.5H1.5V4.5H-1.5V1.5H-4.5Z"/>'}
-VENDOR_NAMES = {"claude": "Anthropic", "google": "Google", "openai": "OpenAI", "xai": "xAI", "alibaba": "Alibaba"}
+         "xai": '<path d="M0,-5.5L4.5,0L0,5.5L-4.5,0Z"/>', "alibaba": '<path d="M-4.5,-1.5H-1.5V-4.5H1.5V-1.5H4.5V1.5H1.5V4.5H-1.5V1.5H-4.5Z"/>',
+         "deepseek": '<path d="M0,-5.5L1.3,-1.8L5.2,-1.7L2.1,0.7L3.2,4.5L0,2.2L-3.2,4.5L-2.1,0.7L-5.2,-1.7L-1.3,-1.8Z"/>', "zai": '<path d="M0,5.5L5.5,-4.5L-5.5,-4.5Z"/>', "moonshot": '<path d="M0,-5.2L4.5,-2.6L4.5,2.6L0,5.2L-4.5,2.6L-4.5,-2.6Z"/>'}
+VENDOR_NAMES = {"claude": "Anthropic", "google": "Google", "openai": "OpenAI", "xai": "xAI", "alibaba": "Alibaba",
+                "deepseek": "DeepSeek", "zai": "Z.ai", "moonshot": "Moonshot AI"}
 
 
 

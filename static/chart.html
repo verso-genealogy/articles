@@ -42,7 +42,9 @@
     <button type="button" class="hb-chip hb-model" data-model="gemini-4-carbon" aria-pressed="false">Gemini 4 Carbon</button>
     <button type="button" class="hb-chip hb-model" data-model="gemini-4-neon" aria-pressed="false">Gemini 4 Neon</button>
     <button type="button" class="hb-chip hb-model" data-model="gemini-4-hydrogen" aria-pressed="false">Gemini 4 Hydrogen</button>
+    <button type="button" class="hb-chip hb-model" data-model="gemini-helium" aria-pressed="false">Gemini Helium</button>
     <button type="button" class="hb-chip hb-model" data-model="gemini-3.1-pro-preview" aria-pressed="false">Gemini 3.1 Pro</button>
+    <button type="button" class="hb-chip hb-model" data-model="gpt-6.3-astra" aria-pressed="false">GPT 6.3 Astra</button>
     <button type="button" class="hb-chip hb-model" data-model="gpt-6.2-sol" aria-pressed="false">GPT 6.2 Sol</button>
     <button type="button" class="hb-chip hb-model" data-model="gpt-6.2-astra" aria-pressed="false">GPT 6.2 Astra</button>
     <button type="button" class="hb-chip hb-model" data-model="gpt-6.1-terra" aria-pressed="false">GPT 6.1 Terra</button>
@@ -51,6 +53,10 @@
     <button type="button" class="hb-chip hb-model" data-model="gpt-6-luna" aria-pressed="false">GPT 6 Luna</button>
     <button type="button" class="hb-chip hb-model" data-model="grok-4.7" aria-pressed="false">Grok 4.7</button>
     <button type="button" class="hb-chip hb-model" data-model="qwen4-max" aria-pressed="false">Qwen4 Max</button>
+    <button type="button" class="hb-chip hb-model" data-model="qwen4-35b-a3b" aria-pressed="false">Qwen4 35B-A3B</button>
+    <button type="button" class="hb-chip hb-model" data-model="deepseek-v4.1-flash-1214" aria-pressed="false">DeepSeek V4.1 Flash</button>
+    <button type="button" class="hb-chip hb-model" data-model="glm-5.4" aria-pressed="false">GLM 5.4</button>
+    <button type="button" class="hb-chip hb-model" data-model="kimi-k3.1-pro" aria-pressed="false">Kimi K3.1 Pro</button>
   </div>
 
   <div class="hb-filter" id="metric" role="group" aria-label="Мера">
@@ -79,13 +85,16 @@
 
   <section class="hb-card" id="dev">
     <h2>Отладочная выборка: <span data-draw="n" data-source="results" data-field="records" data-where="split=dev&amp;arm=opus-high">—</span> записей</h2>
-    <p class="hb-note">На этих 20 записях я проверял настройки перед основным прогоном. Здесь есть конфигурации, которые в основной прогон не пошли: например, Grok 4.7 на medium и выше. Gemini 4 Carbon на high, Neon на high и xhigh и Hydrogen на xhigh не показаны: на этих уровнях почти все ответы обрывались на лимите длины. На маленькой выборке числа шумнее, сравнивать можно только точки внутри этой диаграммы.</p>
+    <p class="hb-note">На этих 20 записях я проверял настройки перед основным прогоном. Здесь есть конфигурации, которые в основной прогон не пошли: например, Grok 4.7 на medium и выше. Gemini 4 Carbon на high, Neon на high и xhigh и Hydrogen на xhigh не показаны: на этих уровнях почти все ответы обрывались на лимите длины. На маленькой выборке числа шумнее, сравнивать можно только точки внутри этой диаграммы. Четыре модели через OpenRouter (Qwen4 35B-A3B, DeepSeek V4.1 Flash, GLM 5.4 и Kimi K3.1 Pro) есть только здесь: в основной прогон не прошла ни одна. DeepSeek прочитан на эндпоинте DeepInfra, модель там квантована в fp8.</p>
     <div class="hb-legend" id="legend-dev" aria-label="Обозначения">
       <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><circle r="5" style="fill: var(--hb-c0)"></circle></svg>Anthropic</span>
       <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.5L5.5,4.5L-5.5,4.5Z" style="fill: var(--hb-c1)"></path></svg>Google</span>
       <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><rect x="-4.5" y="-4.5" width="9" height="9" style="fill: var(--hb-c2)"></rect></svg>OpenAI</span>
       <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.5L4.5,0L0,5.5L-4.5,0Z" style="fill: var(--hb-c3)"></path></svg>xAI</span>
       <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M-4.5,-1.5H-1.5V-4.5H1.5V-1.5H4.5V1.5H1.5V4.5H-1.5V1.5H-4.5Z" style="fill: var(--hb-c4)"></path></svg>Alibaba</span>
+      <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.5L1.3,-1.8L5.2,-1.7L2.1,0.7L3.2,4.5L0,2.2L-3.2,4.5L-2.1,0.7L-5.2,-1.7L-1.3,-1.8Z" style="fill: var(--hb-c5)"></path></svg>DeepSeek</span>
+      <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,5.5L5.5,-4.5L-5.5,-4.5Z" style="fill: var(--hb-c6)"></path></svg>Z.ai</span>
+      <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.2L4.5,-2.6L4.5,2.6L0,5.2L-4.5,2.6L-4.5,-2.6Z" style="fill: var(--hb-c7)"></path></svg>Moonshot AI</span>
       <span><svg class="hb-wide" viewBox="0 0 18 12" aria-hidden="true"><path d="M1,9L9,4L17,6" style="fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round"></path></svg>уровни effort одной модели</span>
       <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><line x1="0" x2="0" y1="-5" y2="5" style="stroke: var(--muted); stroke-width: 2; stroke-opacity: .5; stroke-linecap: round"></line></svg>95-процентный интервал</span>
       <span><svg viewBox="-6 -6 12 12" aria-hidden="true"><circle r="5" style="fill: var(--axis); opacity: .45"></circle></svg>не выбрана в фильтре</span>

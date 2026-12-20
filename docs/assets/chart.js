@@ -48,8 +48,13 @@ const dash = (() => {
     axis: {review: 'цена вычитки на 100 имен', silent: 'тихих ошибок на 100 имен', loud: 'ошибок под вопросом на 100 имен', all: 'всех ошибок на 100 имен'},
   };
 
-  const VENDORS = ['Claude', 'Google', 'OpenAI', 'xAI', 'Alibaba'];
-  const SYMBOLS = [d3.symbolCircle, d3.symbolTriangle, d3.symbolSquare, d3.symbolDiamond, d3.symbolCross];
+  const VENDORS = ['Claude', 'Google', 'OpenAI', 'xAI', 'Alibaba', 'DeepSeek', 'Z.ai', 'Moonshot AI'];
+  // A mark d3 has no symbol for, from the table's own path (in a box of ±6 for 80 square pixels).
+  const polygon = (d, scale = 1) => ({draw(c, size) { const k = scale * Math.sqrt(size / 80);
+    d.slice(1, -1).split('L').map((p) => p.split(',').map(Number)).forEach(([x, y], i) => (i ? c.lineTo(x * k, y * k) : c.moveTo(x * k, y * k)));
+    c.closePath(); }});
+  const SYMBOLS = [d3.symbolCircle, d3.symbolTriangle, d3.symbolSquare, d3.symbolDiamond, d3.symbolCross,
+    polygon('M0,-5.5L1.3,-1.8L5.2,-1.7L2.1,0.7L3.2,4.5L0,2.2L-3.2,4.5L-2.1,0.7L-5.2,-1.7L-1.3,-1.8Z', 1.45), polygon('M0,5.5L5.5,-4.5L-5.5,-4.5Z'), polygon('M0,-5.2L4.5,-2.6L4.5,2.6L0,5.2L-4.5,2.6L-4.5,-2.6Z')];
   const EFFORTS = ['none', 'off', 'low', 'medium', 'high', 'xhigh'];
   const LABELLED = new Set(['haiku-off', 'haiku-high', 'sonnet-high', 'opus-low', 'opus-medium', 'opus-high', 'opus-xhigh',
     'fable-low', 'fable-high', 'gemini-3.8-flash-low', 'gemini-3.8-flash-high', 'gemini-4-argon-high',
@@ -57,7 +62,7 @@ const dash = (() => {
     'fable52-low', 'fable52-high', 'grok-4.7-high']);
   const VERSION = {haiku: '5.5', sonnet: '5.5', opus: '5.5', opus5: '5', fable: '5.1', fable52: '5.2'};
   // A configuration as the article names it: «Gemini 4 Carbon, low».
-  const MODELS = {"gemini-4-argon": "Gemini 4 Argon", "gemini-4-neon": "Gemini 4 Neon", "gemini-4-carbon": "Gemini 4 Carbon", "gemini-4-hydrogen": "Gemini 4 Hydrogen", "fable52": "Claude Fable 5.2", "opus": "Claude Opus 5.5", "opus5": "Claude Opus 5", "fable": "Claude Fable 5.1", "gpt-6.2-sol": "GPT-6.2 Sol", "gpt-6.2-astra": "GPT-6.2 Astra", "gpt-6.1-terra": "GPT-6.1 Terra", "gemini-3.8-flash": "Gemini 3.8 Flash", "sonnet": "Claude Sonnet 5.5", "gpt-6.1-sol": "GPT-6.1 Sol", "qwen4-max": "Qwen4 Max", "grok-4.7": "Grok 4.7", "haiku": "Claude Haiku 5.5", "gpt-6-luna": "GPT-6 Luna", "gemini-3.1-pro-preview": "Gemini 3.1 Pro (preview)"};
+  const MODELS = {"gemini-4-argon": "Gemini 4 Argon", "gemini-4-neon": "Gemini 4 Neon", "gemini-4-carbon": "Gemini 4 Carbon", "gemini-4-hydrogen": "Gemini 4 Hydrogen", "fable52": "Claude Fable 5.2", "opus": "Claude Opus 5.5", "opus5": "Claude Opus 5", "fable": "Claude Fable 5.1", "gpt-6.2-sol": "GPT-6.2 Sol", "gpt-6.2-astra": "GPT-6.2 Astra", "gpt-6.1-terra": "GPT-6.1 Terra", "gemini-3.8-flash": "Gemini 3.8 Flash", "sonnet": "Claude Sonnet 5.5", "gpt-6.1-sol": "GPT-6.1 Sol", "qwen4-max": "Qwen4 Max", "grok-4.7": "Grok 4.7", "haiku": "Claude Haiku 5.5", "gpt-6-luna": "GPT-6 Luna", "gemini-3.1-pro-preview": "Gemini 3.1 Pro (preview)", "gemini-helium": "Gemini Helium", "gpt-6.3-astra": "GPT-6.3 Astra", "qwen4-35b-a3b": "Qwen4 35B-A3B", "deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash", "glm-5.4": "GLM 5.4", "kimi-k3.1-pro": "Kimi K3.1 Pro"};
   const LEVEL = /-(none|off|low|medium|high|xhigh)$/;
   const full = (arm) => { const base = arm.replace(/-ultrahigh$/, ''); const level = (base.match(LEVEL) || [])[1];
     const model = MODELS[base.replace(LEVEL, '')] || base.replace(LEVEL, '');
@@ -212,8 +217,9 @@ const dash = (() => {
   // The table of the main set, as the page of all configurations draws it: the place among models at a level
   // (a variant of one stands unnumbered), the vendor's mark, one decimal.
   const MARK = {Claude: '<circle r="5"/>', Google: '<path d="M0,-5.5L5.5,4.5L-5.5,4.5Z"/>', OpenAI: '<rect x="-4.5" y="-4.5" width="9" height="9"/>',
-    xAI: '<path d="M0,-5.5L4.5,0L0,5.5L-4.5,0Z"/>', Alibaba: '<path d="M-4.5,-1.5H-1.5V-4.5H1.5V-1.5H4.5V1.5H1.5V4.5H-1.5V1.5H-4.5Z"/>'};
-  const MARK_CLASS = {Claude: 'claude', Google: 'google', OpenAI: 'openai', xAI: 'xai', Alibaba: 'alibaba'};
+    xAI: '<path d="M0,-5.5L4.5,0L0,5.5L-4.5,0Z"/>', Alibaba: '<path d="M-4.5,-1.5H-1.5V-4.5H1.5V-1.5H4.5V1.5H1.5V4.5H-1.5V1.5H-4.5Z"/>',
+    DeepSeek: '<path d="M0,-5.5L1.3,-1.8L5.2,-1.7L2.1,0.7L3.2,4.5L0,2.2L-3.2,4.5L-2.1,0.7L-5.2,-1.7L-1.3,-1.8Z"/>', 'Z.ai': '<path d="M0,5.5L5.5,-4.5L-5.5,-4.5Z"/>', 'Moonshot AI': '<path d="M0,-5.2L4.5,-2.6L4.5,2.6L0,5.2L-4.5,2.6L-4.5,-2.6Z"/>'};
+  const MARK_CLASS = {Claude: 'claude', Google: 'google', OpenAI: 'openai', xAI: 'xai', Alibaba: 'alibaba', DeepSeek: 'deepseek', 'Z.ai': 'zai', 'Moonshot AI': 'moonshot'};
   // A pressed header sorts the table; the order holds when a filter redraws it.
   let order = null;                                   // {col, down} or null: by silent errors, as drawn
   let jumped = false;                                 // the jump to a linked part, once the data are drawn
