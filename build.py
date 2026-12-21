@@ -157,6 +157,7 @@ def page(title: str, body: str, lang: str, depth: int, *, here: str = "", wide: 
 <script>try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="license" href="{words["license"]}">
 {alternates}<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">
 {extra_head}{counter()}</head>
 <body>
 <header class="site-head">
@@ -325,7 +326,8 @@ def moved(old: str, new: str) -> None:
     (OUT / old).mkdir(parents=True, exist_ok=True)
     (OUT / old / "index.html").write_text(f"""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><title>{html.escape(words["site"])}</title>
-<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}"></head>
+<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"></head>
 <body><p><a href="{target}">{words["moved"]}</a></p></body></html>
 """, encoding="utf-8")
 
@@ -375,7 +377,7 @@ def build() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "assets").mkdir(parents=True)
-    for name in ("site.css", "chart.css", "chart.js", "share.js", "theme.js"):
+    for name in ("site.css", "chart.css", "chart.js", "share.js", "theme.js", "icon.svg"):
         shutil.copy(ROOT / "static" / name, OUT / "assets" / name)
     shutil.copytree(ROOT / "content/img", OUT / "img")
     (OUT / "data").mkdir()
