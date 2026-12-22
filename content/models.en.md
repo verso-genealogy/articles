@@ -1,5 +1,7 @@
 # Which model reads old Russian records best: a test of LLM configurations on 18th-19th century handwriting
 
+> New models came out in December, and the advice on which Claude model to take has changed. See the [new article](../december/).
+
 ![A revision list of 1850: Nastasya is written twice, the models read Natalya](../img/cover.jpg)
 
 This article answers one question: which LLM reads old Russian handwritten documents best. I measured how the leading models perform on a specially selected set of records and compared them by the number of reading errors and by cost. The best result came from Gemini 4 Carbon at low effort: it leaves as few unnoticed reading errors as Claude Fable 5.2 and Gemini 4 Neon, and costs three to four times less.

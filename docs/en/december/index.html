@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which model to read old documents with: the December models</title>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="alternate" hreflang="ru" href="https://verso-genealogy.github.io/articles/december/">
+<link rel="alternate" hreflang="en" href="https://verso-genealogy.github.io/articles/en/december/">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which model to read old documents with: the December models">
+<meta property="og:description" content="A month ago I published an article comparing how different models read old documents in Russian. Several new models have come out in the month since, and I tested four: Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra and Gemini Helium. The set is the same 167 records, and the first article describes how everything was measured.">
+<meta property="og:url" content="https://verso-genealogy.github.io/articles/en/december/">
+<meta property="og:site_name" content="How models read old documents">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://verso-genealogy.github.io/articles/img/en/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="A revision list of 1850: Nastasya is written twice, the models read Natalya">
+<meta property="article:published_time" content="2026-12-22">
+<meta name="description" content="A month ago I published an article comparing how different models read old documents in Russian. Several new models have come out in the month since, and I tested four: Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra and Gemini Helium. The set is the same 167 records, and the first article describes how everything was measured.">
+<meta name="author" content="Dmitry Malchikov">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://verso-genealogy.github.io/articles/en/december/">
+<script data-goatcounter="https://dmalch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <a class="site-name" href="../../en/">How models read old documents</a>
+  <nav><a href="../../en/december/" aria-current="page">The December models</a><a href="../../en/models/">Which model to read with</a><a href="../../en/chart/">Chart and table</a><a href="https://github.com/verso-genealogy/verso">verso</a></nav>
+  <div class="tools"><a class="lang" href="../../december/" hreflang="ru" lang="ru" title="Русский" aria-label="Русский">RU</a><div class="theme" role="group" aria-label="Theme"><button type="button" data-theme="light" aria-pressed="false" title="Light theme" aria-label="Light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-theme="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><button type="button" data-theme="" aria-pressed="true" title="As the system" aria-label="Theme as the system has it"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button></div></div>
+</header>
+<main class="text">
+<article><h1>Which model to read old documents with: the December models</h1>
+<div class="byline"><a class="author" href="https://github.com/dmalch"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Dmitry Malchikov</a><time datetime="2026-12-22">22 December 2026</time><button type="button" class="share" aria-haspopup="menu" aria-expanded="false" data-url="https://verso-genealogy.github.io/articles/en/december/" data-title="Which model to read old documents with: the December models">Share</button></div>
+<p>A month ago I published an <a href="../models/">article</a> comparing how different models read old documents in Russian. Several new models have come out in the month since, and I tested four: Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra and Gemini Helium. The set is the same 167 records, and the first article describes how everything was measured.</p>
+<p>Claude Opus 5.6 medium now leaves the fewest unnoticed errors: five times fewer than Opus 5.5 high, and at half the price, $1.14 per 100 records.</p>
+<p>But by my estimate proofreading is still faster after Gemini 4 Carbon low, because it flags fields as doubtful half as often. If you use Opus 5.5 or Fable 5.2, it is worth moving to Opus 5.6, but there is no need to leave Carbon.</p>
+<div id="more"></div>
+
+<p>The table below does not show every model and level. The new ones are in bold.</p>
+<div class="table-box"><table class="data">
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Silent errors per 100 names</th>
+<th style="text-align: right;">Flagged fields</th>
+<th style="text-align: right;">$ per 100 records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude Opus 5.6 medium</strong></td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">26%</td>
+<td style="text-align: right;">1.14</td>
+</tr>
+<tr>
+<td><strong>Claude Sonnet 5.6 high</strong></td>
+<td style="text-align: right;">2.6</td>
+<td style="text-align: right;">23%</td>
+<td style="text-align: right;">1.54</td>
+</tr>
+<tr>
+<td>Gemini 4 Carbon low</td>
+<td style="text-align: right;">3.6</td>
+<td style="text-align: right;">12%</td>
+<td style="text-align: right;">1.21</td>
+</tr>
+<tr>
+<td><strong>Gemini Helium high</strong>*</td>
+<td style="text-align: right;">3.7</td>
+<td style="text-align: right;">23%</td>
+<td style="text-align: right;">8.33</td>
+</tr>
+<tr>
+<td>Claude Fable 5.2 high</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">22%</td>
+<td style="text-align: right;">3.95</td>
+</tr>
+<tr>
+<td><strong>Gemini Helium medium</strong></td>
+<td style="text-align: right;">4.9</td>
+<td style="text-align: right;">19%</td>
+<td style="text-align: right;">1.77</td>
+</tr>
+<tr>
+<td><strong>GPT-6.3 Astra medium</strong></td>
+<td style="text-align: right;">5.5</td>
+<td style="text-align: right;">37%</td>
+<td style="text-align: right;">2.21</td>
+</tr>
+<tr>
+<td>Claude Opus 5.5 high</td>
+<td style="text-align: right;">7.3</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">2.26</td>
+</tr>
+</tbody>
+</table></div>
+<p>* One run; the others are the mean of two. Batch prices, as of 20-22 December 2026.</p>
+<p>With Claude Opus 5.6, low and medium differ neither in errors nor in price, so the table has only medium, the default level. Going above medium does not reduce silent errors. Sonnet 5.6 also beat Opus 5.5, but at high it is weaker and more expensive than Opus 5.6 medium.</p>
+<p>Gemini Helium at medium is behind Carbon. At high it makes as many silent errors as Carbon, but flags twice as many fields and costs seven times more.</p>
+<p>GPT-6.3 Astra makes half as many silent errors as 6.2, but it flags more than a third of the fields, so proofreading takes a long time. I tested the high level only on 20 trial records, so I did not add it to the table.</p>
+<p>There is one caveat. I checked whether Claude could have already seen these records on the internet. I found no signs of it, but I cannot rule it out completely. Without the image, given the first person in the record and the roles of the others, Sonnet named those others no better than chance, but the spread was wider than the threshold I had set in advance, so Sonnet did not pass this check.</p>
+<p>Opus did not pass a different check. On 72 records that I did not yet have on 1 November, Opus 5.6 high (I did not run medium on them) made 3.6 silent errors per 100 names against 6.1 for Opus 5.5 high, although I expected at least a twofold difference. Almost all of Opus 5.6's silent errors, 22 out of 24, were in four records where both Opus and Sonnet, in both versions, made the same silent errors: in two of them the child's name was the only name that got into the image, and the other two are records of twins that share one image. But I noticed this only after the count, there was one run, and all the records are from one village. So you need to proofread against the scan after Opus 5.6 too.</p>
+<div class="byline byline-end"><button type="button" class="share" aria-haspopup="menu" aria-expanded="false" data-url="https://verso-genealogy.github.io/articles/en/december/" data-title="Which model to read old documents with: the December models">Share</button></div></article>
+<script src="../../assets/share.js"></script>
+</main>
+<footer class="site-foot"><p>The set comes from a corpus whose records are stored as code. The tools for it are collected in the <a href="https://github.com/verso-genealogy/verso">verso</a> library. The site's source: <a href="https://github.com/verso-genealogy/articles">verso-genealogy/articles</a>.</p><p>Text, charts and data: © Dmitry Malchikov, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. The frames of archival documents are not covered by the licence.</p></footer>
+<script src="../../assets/theme.js"></script>
+</body>
+</html>
