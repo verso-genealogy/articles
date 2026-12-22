@@ -2,11 +2,11 @@
 
     python sync.py CORPUS_CHECKOUT BENCH_SET_DIR
 
-CORPUS_CHECKOUT/docs/articles/img holds the charts and arms.json; BENCH_SET_DIR/report holds dashboard.json.
+CORPUS_CHECKOUT/docs/articles/img/december holds arms.json and the December article's charts; BENCH_SET_DIR/report holds dashboard.json.
 Only what the article is about is taken: a model at a level of effort. Runs made under another condition
 (a context in the prompt, a changed prompt, another route) stay out, and so does everything but the rates.
 The article, content/models.md, is the author's text and is edited here by hand: only its table is drawn
-from the data.
+from the data. The first article's charts in content/img are those of its findings and stay as published.
 """
 import json
 import re
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 CHARTS = ("leaders", "leaders-price", "leaders-flagged", "effort-levels", "generations", "cost-vs-silent")
-OTHER_CONDITION = re.compile(r"-(e\d+|priors|ctx|places|example|people\d+|openrouter|noblank|ultrahigh)(-r\d+)?$")
+OTHER_CONDITION = re.compile(r"-(e\d+|priors|ctx|places|example|people\d+|openrouter|noblank|lib|ultrahigh)(-r\d+)?$")
 #: Runs of the debug sample that did not answer: nearly every reply was cut at the length limit of the answer
 #: (5, 12, 2 and 0 records of 20 answered), so their points say nothing of reading.
 CUT_SHORT = {("dev", "gemini-4-carbon-high"), ("dev", "gemini-4-neon-high"), ("dev", "gemini-4-neon-xhigh"),
@@ -25,14 +25,17 @@ CUT_SHORT = {("dev", "gemini-4-carbon-high"), ("dev", "gemini-4-neon-high"), ("d
 
 def main(corpus: Path, bench: Path) -> None:
     img = corpus / "docs/articles/img"
+    for lang in ("", "en/"):
+        (ROOT / "content/img" / lang / "december").mkdir(parents=True, exist_ok=True)
     for name in CHARTS:
-        shutil.copy(img / f"{name}.png", ROOT / "content/img" / f"{name}.png")
-        shutil.copy(img / "en" / f"{name}.png", ROOT / "content/img/en" / f"{name}.png")     # the same chart in English
-    arms = json.loads((img / "arms.json").read_text(encoding="utf-8"))
+        for lang in ("", "en/"):                                                             # the same chart in English
+            shutil.copy(img / lang / "december" / f"{name}.png", ROOT / "content/img" / lang / "december" / f"{name}.png")
+    arms = json.loads((img / "december/arms.json").read_text(encoding="utf-8"))
     kept = {"records": arms["records"], "arms": arms["arms"], "twice": arms.get("twice", {})}
     (ROOT / "data/arms.json").write_text(json.dumps(kept, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     rows = json.loads((bench / "report/dashboard.json").read_text(encoding="utf-8"))
     rows = [r for r in rows if not OTHER_CONDITION.search(r["arm"]) and (r["split"], r["arm"]) not in CUT_SHORT]
+    rows = [r for r in rows if r["split"] != "test" or r["arm"] in kept["arms"]]      # the chart and the tables hold the same configurations
     for r in rows:                      # a configuration read more than once stands as the mean of its runs, as in the tables
         pooled = kept["twice"].get(r["arm"]) if r["split"] == "test" else None
         if pooled:

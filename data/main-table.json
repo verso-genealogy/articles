@@ -24,7 +24,9 @@
   "qwen4-35b-a3b": "Qwen4 35B-A3B",
   "deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash",
   "glm-5.4": "GLM 5.4",
-  "kimi-k3.1-pro": "Kimi K3.1 Pro"
+  "kimi-k3.1-pro": "Kimi K3.1 Pro",
+  "opus56": "Claude Opus 5.6",
+  "sonnet56": "Claude Sonnet 5.6"
  },
  "main": [
   "gemini-4-carbon-low",
@@ -46,6 +48,47 @@
   "gpt-6.3-astra-medium",
   "gpt-6.3-astra-low",
   "gemini-helium-low",
-  "gemini-helium-high"
- ]
+  "gemini-helium-high",
+  "opus56-low",
+  "opus56-medium",
+  "opus56-high",
+  "opus56-xhigh",
+  "opus56-max",
+  "sonnet56-low",
+  "sonnet56-medium",
+  "sonnet56-high",
+  "sonnet56-xhigh",
+  "sonnet56-max",
+  "gpt-6.3-astra-high"
+ ],
+ "december": [
+  "gemini-helium-high",
+  "gemini-helium-low",
+  "gemini-helium-medium",
+  "gpt-6.3-astra-high",
+  "gpt-6.3-astra-low",
+  "gpt-6.3-astra-medium",
+  "opus56-high",
+  "opus56-low",
+  "opus56-max",
+  "opus56-medium",
+  "opus56-xhigh",
+  "sonnet56-high",
+  "sonnet56-low",
+  "sonnet56-max",
+  "sonnet56-medium",
+  "sonnet56-xhigh",
+  "gemini-4-carbon-low",
+  "fable52-high",
+  "gemini-4-neon-medium",
+  "opus-xhigh"
+ ],
+ "new": {
+  "december": [
+   "opus56",
+   "sonnet56",
+   "gemini-helium",
+   "gpt-6.3-astra"
+  ]
+ }
 }

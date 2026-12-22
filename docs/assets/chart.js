@@ -55,15 +55,15 @@ const dash = (() => {
     c.closePath(); }});
   const SYMBOLS = [d3.symbolCircle, d3.symbolTriangle, d3.symbolSquare, d3.symbolDiamond, d3.symbolCross,
     polygon('M0,-5.5L1.3,-1.8L5.2,-1.7L2.1,0.7L3.2,4.5L0,2.2L-3.2,4.5L-2.1,0.7L-5.2,-1.7L-1.3,-1.8Z', 1.45), polygon('M0,5.5L5.5,-4.5L-5.5,-4.5Z'), polygon('M0,-5.2L4.5,-2.6L4.5,2.6L0,5.2L-4.5,2.6L-4.5,-2.6Z')];
-  const EFFORTS = ['none', 'off', 'low', 'medium', 'high', 'xhigh'];
+  const EFFORTS = ['none', 'off', 'low', 'medium', 'high', 'xhigh', 'max'];
   const LABELLED = new Set(['haiku-off', 'haiku-high', 'sonnet-high', 'opus-low', 'opus-medium', 'opus-high', 'opus-xhigh',
     'fable-low', 'fable-high', 'gemini-3.8-flash-low', 'gemini-3.8-flash-high', 'gemini-4-argon-high',
     'gemini-3.1-pro-preview-high', 'gpt-6.1-terra-high', 'gpt-6.1-sol-high', 'gpt-6-astra-high',
     'fable52-low', 'fable52-high', 'grok-4.7-high']);
-  const VERSION = {haiku: '5.5', sonnet: '5.5', opus: '5.5', opus5: '5', fable: '5.1', fable52: '5.2'};
+  const VERSION = {haiku: '5.5', sonnet: '5.5', opus: '5.5', opus56: '5.6', sonnet56: '5.6', opus5: '5', fable: '5.1', fable52: '5.2'};
   // A configuration as the article names it: «Gemini 4 Carbon, low».
-  const MODELS = {"gemini-4-argon": "Gemini 4 Argon", "gemini-4-neon": "Gemini 4 Neon", "gemini-4-carbon": "Gemini 4 Carbon", "gemini-4-hydrogen": "Gemini 4 Hydrogen", "fable52": "Claude Fable 5.2", "opus": "Claude Opus 5.5", "opus5": "Claude Opus 5", "fable": "Claude Fable 5.1", "gpt-6.2-sol": "GPT-6.2 Sol", "gpt-6.2-astra": "GPT-6.2 Astra", "gpt-6.1-terra": "GPT-6.1 Terra", "gemini-3.8-flash": "Gemini 3.8 Flash", "sonnet": "Claude Sonnet 5.5", "gpt-6.1-sol": "GPT-6.1 Sol", "qwen4-max": "Qwen4 Max", "grok-4.7": "Grok 4.7", "haiku": "Claude Haiku 5.5", "gpt-6-luna": "GPT-6 Luna", "gemini-3.1-pro-preview": "Gemini 3.1 Pro (preview)", "gemini-helium": "Gemini Helium", "gpt-6.3-astra": "GPT-6.3 Astra", "qwen4-35b-a3b": "Qwen4 35B-A3B", "deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash", "glm-5.4": "GLM 5.4", "kimi-k3.1-pro": "Kimi K3.1 Pro"};
-  const LEVEL = /-(none|off|low|medium|high|xhigh)$/;
+  const MODELS = {"opus56": "Claude Opus 5.6", "sonnet56": "Claude Sonnet 5.6", "gemini-4-argon": "Gemini 4 Argon", "gemini-4-neon": "Gemini 4 Neon", "gemini-4-carbon": "Gemini 4 Carbon", "gemini-4-hydrogen": "Gemini 4 Hydrogen", "fable52": "Claude Fable 5.2", "opus": "Claude Opus 5.5", "opus5": "Claude Opus 5", "fable": "Claude Fable 5.1", "gpt-6.2-sol": "GPT-6.2 Sol", "gpt-6.2-astra": "GPT-6.2 Astra", "gpt-6.1-terra": "GPT-6.1 Terra", "gemini-3.8-flash": "Gemini 3.8 Flash", "sonnet": "Claude Sonnet 5.5", "gpt-6.1-sol": "GPT-6.1 Sol", "qwen4-max": "Qwen4 Max", "grok-4.7": "Grok 4.7", "haiku": "Claude Haiku 5.5", "gpt-6-luna": "GPT-6 Luna", "gemini-3.1-pro-preview": "Gemini 3.1 Pro (preview)", "gemini-helium": "Gemini Helium", "gpt-6.3-astra": "GPT-6.3 Astra", "qwen4-35b-a3b": "Qwen4 35B-A3B", "deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash", "glm-5.4": "GLM 5.4", "kimi-k3.1-pro": "Kimi K3.1 Pro"};
+  const LEVEL = /-(none|off|low|medium|high|xhigh|max)$/;
   const full = (arm) => { const base = arm.replace(/-ultrahigh$/, ''); const level = (base.match(LEVEL) || [])[1];
     const model = MODELS[base.replace(LEVEL, '')] || base.replace(LEVEL, '');
     return `${model}, ${level === 'none' || level === 'off' ? T.none : level}` + (arm.endsWith('-ultrahigh') ? T.frames : ''); };
@@ -71,10 +71,10 @@ const dash = (() => {
     : {decimal: ',', thousands: '\u00a0', grouping: [3], currency: ['$', '']});
   const SPLIT = {test: 'основной', dev: 'отладочный'};
   const MAKER = (vendor) => (vendor === 'Claude' ? 'Anthropic' : vendor);
-  const named = (arm) => arm.replace(/^(haiku|sonnet|opus5|opus|fable52|fable)(?=-|$)/, (f) => `${f.replace(/\d+$/, '')}-${VERSION[f]}`);
+  const named = (arm) => arm.replace(/^(haiku|sonnet56|sonnet|opus56|opus5|opus|fable52|fable)(?=-|$)/, (f) => `${f.replace(/\d+$/, '')}-${VERSION[f]}`);
   const short = (arm) => named(arm).replace('gemini-', '').replace('gpt-', '').replace('-preview', '');
   const color = (vendor) => `var(--hb-c${VENDORS.indexOf(vendor)})`;
-  const family = (arm) => arm.replace(/-ultrahigh$/, '').replace(/-(none|off|low|medium|high|xhigh)$/, '');
+  const family = (arm) => arm.replace(/-ultrahigh$/, '').replace(/-(none|off|low|medium|high|xhigh|max)$/, '');
   const picked = () => { const m = dash.params().models; return Array.isArray(m) ? m : []; };
   const shown = (arm) => { const p = picked(); return p.length === 0 || p.includes(family(arm)); };
   const METRICS = {review: 'review_per_100', silent: 'silent_per_100', loud: 'loud_per_100', all: 'errors_per_100'};
@@ -139,7 +139,7 @@ const dash = (() => {
       .style('fill', 'var(--muted)').style('font-size', '13px').text(T.price);
     svg.append('text').attr('transform', `translate(14,${m.top}) rotate(-90)`).attr('text-anchor', 'end')
       .style('fill', 'var(--muted)').style('font-size', '13px').text(AXIS[metric()]);
-    const families = d3.groups(rows, (r) => r.arm.replace(/-(none|off|low|medium|high|xhigh)$/, ''))
+    const families = d3.groups(rows, (r) => r.arm.replace(/-(none|off|low|medium|high|xhigh|max)$/, ''))
       .map(([, rs]) => rs.sort((a, b) => EFFORTS.indexOf(a.arm.split('-').pop()) - EFFORTS.indexOf(b.arm.split('-').pop())))
       .filter((rs) => rs.length > 1);
     svg.append('g').selectAll('path').data(families).join('path')
@@ -159,8 +159,8 @@ const dash = (() => {
       .style('fill', (r) => shown(r.arm) ? color(r.vendor) : 'var(--axis)')
       .style('opacity', (r) => shown(r.arm) ? 1 : 0.45)
       .style('stroke', 'var(--panel)').style('stroke-width', 2);
-    const EFFORT_TAG = {none: 'none', off: 'off', low: 'low', medium: 'med', high: 'high', xhigh: 'xh'};
-    const fams = d3.groups(rows, (r) => r.arm.replace(/-(none|off|low|medium|high|xhigh)$/, ''));
+    const EFFORT_TAG = {none: 'none', off: 'off', low: 'low', medium: 'med', high: 'high', xhigh: 'xh', max: 'max'};
+    const fams = d3.groups(rows, (r) => r.arm.replace(/-(none|off|low|medium|high|xhigh|max)$/, ''));
     const want = [];
     for (const [fam, rs] of fams) {
       const on = picked().length ? shown(rs[0].arm) : true;
