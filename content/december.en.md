@@ -1,34 +1,45 @@
 # Which model to read old documents with: the December models
 
-A month ago I published an [article](../models/) comparing how different models read old documents in Russian. Several new models have come out in the month since, and I tested four: Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra and Gemini Helium. The set is the same 167 records, and the first article describes how everything was measured.
+![Price and silent errors: the new models and the earlier ones](../img/december/cost-vs-silent.png)
 
-Claude Opus 5.6 medium now leaves the fewest unnoticed errors: five times fewer than Opus 5.5 high, and at half the price, $1.14 per 100 records.
+A month ago I published an [article](../models/) comparing how different models read old documents in Russian. Several new models have come out in the month since: Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra and Gemini Helium. I tested them the same way as described in the first article.
 
-But by my estimate proofreading is still faster after Gemini 4 Carbon low, because it flags fields as doubtful half as often. If you use Opus 5.5 or Fable 5.2, it is worth moving to Opus 5.6, but there is no need to leave Carbon.
+Claude Opus 5.6 medium now leaves the fewest unnoticed errors: almost four times fewer than Opus 5.5 at its best level, xhigh, and at a third of the price, $1.14 per 100 records.
+
+But by my estimate proofreading is still faster after Gemini 4 Carbon low, because it flags half as many fields. A model flags the words it is not sure of, so that a person checks them. If you use Opus 5.5 or Fable 5.2, it is worth moving to Opus 5.6, but there is no need to leave Carbon.
+
+![The new models flag more fields than Carbon and Neon](../img/december/leaders-flagged.png)
 
 <!--more-->
 
-The table below does not show every model and level. The new ones are in bold.
+The table below shows the new models at every level I ran in full, and the best of the earlier ones at their best levels. The new ones are in bold. The number is the place among all configurations, old and new.
 
-| Model | Silent errors per 100 names | Flagged fields | $ per 100 records |
-|---|---:|---:|---:|
-| **Claude Opus 5.6 medium** | 1.5 | 26% | 1.14 |
-| **Claude Sonnet 5.6 high** | 2.6 | 23% | 1.54 |
-| Gemini 4 Carbon low | 3.6 | 12% | 1.21 |
-| **Gemini Helium high**\* | 3.7 | 23% | 8.33 |
-| Claude Fable 5.2 high | 4.0 | 22% | 3.95 |
-| **Gemini Helium medium** | 4.9 | 19% | 1.77 |
-| **GPT-6.3 Astra medium** | 5.5 | 37% | 2.21 |
-| Claude Opus 5.5 high | 7.3 | 25% | 2.26 |
+{{TABLE}}
 
-\* One run; the others are the mean of two. Batch prices, as of 20-22 December 2026.
+Each row is the mean of two runs. With Opus 5.6 max, 6 answers out of 334 were cut off at the length limit and count as errors; without them it is 1.8. Batch prices, as of 20-22 December 2026.
 
-With Claude Opus 5.6, low and medium differ neither in errors nor in price, so the table has only medium, the default level. Going above medium does not reduce silent errors. Sonnet 5.6 also beat Opus 5.5, but at high it is weaker and more expensive than Opus 5.6 medium.
+The up-to-date chart is in the [first article](../models/), and the table with all the models is on a [separate page](../chart/#table).
 
-Gemini Helium at medium is behind Carbon. At high it makes as many silent errors as Carbon, but flags twice as many fields and costs seven times more.
+![Opus 5.6 leaves the fewest silent errors](../img/december/leaders.png)
 
-GPT-6.3 Astra makes half as many silent errors as 6.2, but it flags more than a third of the fields, so proofreading takes a long time. I tested the high level only on 20 trial records, so I did not add it to the table.
+With Claude Opus 5.6 there is no significant difference in errors between low and medium, and the price is the same. Going above medium does not reduce silent errors. But at xhigh there are fewer errors in total, 8.5 per 100 names against 10.8, and fewer flagged fields, 21% against 26%. By my estimate it is faster to proofread, but it costs twice as much as medium. Sonnet 5.6 also beat Opus 5.5, but even at xhigh it is weaker than Opus 5.6 medium and costs twice as much.
 
-There is one caveat. I checked whether Claude could have already seen these records on the internet. I found no signs of it, but I cannot rule it out completely. Without the image, given the first person in the record and the roles of the others, Sonnet named those others no better than chance, but the spread was wider than the threshold I had set in advance, so Sonnet did not pass this check.
+![Opus 5.6 medium reads best and costs less than the other leaders](../img/december/leaders-price.png)
 
-Opus did not pass a different check. On 72 records that I did not yet have on 1 November, Opus 5.6 high (I did not run medium on them) made 3.6 silent errors per 100 names against 6.1 for Opus 5.5 high, although I expected at least a twofold difference. Almost all of Opus 5.6's silent errors, 22 out of 24, were in four records where both Opus and Sonnet, in both versions, made the same silent errors: in two of them the child's name was the only name that got into the image, and the other two are records of twins that share one image. But I noticed this only after the count, there was one run, and all the records are from one village. So you need to proofread against the scan after Opus 5.6 too.
+Gemini Helium at medium is behind Carbon. At high it makes about as many silent errors as Carbon, but flags twice as many fields and costs seven times more, because it thinks a lot: 22 thousand tokens per record on average against 600 for Carbon low.
+
+![Effort helps Sonnet 5.6 and Helium, but not Opus 5.6](../img/december/effort-levels.png)
+
+GPT-6.3 Astra makes half as many silent errors as 6.2, but it flags about a third of the fields, so proofreading takes a long time. At high it makes as many silent errors as at medium, but costs twice as much.
+
+![The new Claude generation makes several times fewer errors](../img/december/generations.png)
+
+I also tested four models available through OpenRouter: Qwen4 35B-A3B, DeepSeek V4.1 Flash, GLM 5.4 and Kimi K3.1 Pro. Some of them are very cheap, from 3 cents per 100 records, but none is good enough for manuscripts: on 20 trial records they made from 28 to 64 silent errors per 100 names. In the first article the small models, Haiku 5.5 and GPT-6 Luna, read just as badly. The full table is [there](../models/).
+
+The new Claude models did so well on my test that I even began to suspect they had seen these records on the internet during training. So I ran special tests to check whether the model knows about these records: for example, I asked it to name the people in a record without the image. I found no signs of that, though I cannot rule it out completely.
+
+## Conclusion
+
+Overall, the December results are very impressive. The new models from Anthropic and OpenAI read manuscripts much more accurately than the previous ones, and with Claude Opus and GPT Astra reading has also become cheaper. Google gained less: Gemini Helium beat Hydrogen, but not Carbon. This gives hope that affordable ways to read archives in bulk will appear soon.
+
+The test set comes from my corpus, whose records are stored as code. I collected the tools for it in the open library [verso](https://github.com/verso-genealogy/verso): it includes the skills Claude Code uses to read scans, and the checks for what has been read. If you work with metric books or revision lists, take a look at the repository.

@@ -28,7 +28,9 @@ PROFILE = "https://github.com/dmalch"
 #: The date each article was published, by the name of its file and its address; the home page shows the newest first.
 PUBLISHED = {"models": date(2026, 11, 23), "december": date(2026, 12, 22)}
 #: The date an article was last brought up to date, where it was.
-UPDATED = {"models": date(2026, 12, 20)}
+UPDATED = {"models": date(2026, 12, 22)}
+#: The picture a link to the page shows, where it is not the first article's cover: file, width, height, the words for its alt.
+COVERS = {"december": ("december/cost-vs-silent.png", 2000, 1520, "december_alt")}
 #: Where an article's preview on the home page ends: a line of its own in the article's text.
 CUT = "<!--more-->"
 GOATCOUNTER = "dmalch"   # the site's code at goatcounter.com (<code>.goatcounter.com); empty: no counter on the pages
@@ -63,11 +65,12 @@ LANGS: dict[str, dict] = {
                  'Текст, диаграммы и данные: © {author}, <a href="{license}" rel="license">CC BY 4.0</a>. Кадры архивных документов в лицензию не входят.'),
         "head": ("№", "Модель", "effort", "Тихих ошибок", "Всех ошибок", "Полей под вопросом", "$ за 100 записей", "Прогонов"),
         "none": "без рассуждений", "frames": ", кадры в высоком разрешении", "comma": ",", "percent": " %",
+        "december_alt": "Цена и тихие ошибки: новые модели и прежние",
         "cover_alt": "Ревизская сказка 1850 года: дважды написано Настасья, модели читают Наталья",
         "chart_title": "Диаграмма: цена и качество чтения",
         "chart_about": "Цена и ошибки чтения для каждой из конфигураций LLM: диаграмма с фильтрами и полная таблица.",
         "embed_note": ('Каждая точка это конфигурация: правее дороже, выше больше ошибок. Наведите на точку, чтобы увидеть числа,\n'
-                       'кнопками выберите модели и меру. Здесь все {n} конфигурации; та же диаграмма с отладочной выборкой и таблицей\n'
+                       'кнопками выберите модели и меру. Здесь все {n} конфигураций; та же диаграмма с отладочной выборкой и таблицей\n'
                        'стоит <a href="../chart/">на отдельной странице</a>.'),
         "embed_alt": "Цена и тихие ошибки: все конфигурации",
         "moved": "Таблица теперь стоит на странице диаграммы",
@@ -83,6 +86,7 @@ LANGS: dict[str, dict] = {
                  'Text, charts and data: © {author}, <a href="{license}" rel="license">CC BY 4.0</a>. The frames of archival documents are not covered by the licence.'),
         "head": ("#", "Model", "effort", "Silent errors", "All errors", "Flagged fields", "$ per 100 records", "Runs"),
         "none": "no reasoning", "frames": ", high-resolution frames", "comma": ".", "percent": "%",
+        "december_alt": "Price and silent errors: the new models and the earlier ones",
         "cover_alt": "A revision list of 1850: Nastasya is written twice, the models read Natalya",
         "chart_title": "Chart: price and reading quality",
         "chart_about": "Price and reading errors for every LLM configuration: a chart with filters and the full table.",
@@ -191,6 +195,7 @@ def byline(name: str, slug: str, title: str, lang: str) -> str:
 def summary(text: str) -> str:
     """An article's first paragraph as plain text: what a shared link shows under its title."""
     first = next(b for b in text.split("\n\n")[1:] if b.strip() and not b.startswith(("#", "!", "{{", "<!--", ">")))
+    first = re.sub(r"<s>.*?</s> *", "", first)                       # what is struck through is out of date
     return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", first).replace("**", "").replace("*", "").strip()
 
 
@@ -201,8 +206,9 @@ def meta(title: str, description: str, path: str, lang: str, name: str = "") -> 
     published = PUBLISHED.get(name)
     tags = [("og:type", "article" if published else "website"), ("og:title", title), ("og:description", description),
             ("og:url", address), ("og:site_name", words["site"]), ("og:locale", words["locale"])]
-    tags += [("og:image", URL + picture("cover.jpg", lang)), ("og:image:width", "1200"), ("og:image:height", "675"),
-             ("og:image:alt", words["cover_alt"])]
+    shown, width, height, alt = COVERS.get(name, ("cover.jpg", 1200, 675, "cover_alt"))
+    tags += [("og:image", URL + picture(shown, lang)), ("og:image:width", str(width)), ("og:image:height", str(height)),
+             ("og:image:alt", words[alt])]
     if published:
         tags.append(("article:published_time", published.isoformat()))
     if (new := UPDATED.get(name)):
@@ -245,7 +251,8 @@ def table(rows: list[dict], lang: str) -> str:
                    for n, h in enumerate(words["head"] if runs else words["head"][:-1]))
     body = "".join(
         "<tr>" + f'<td class="n place" data-v="{a["place"] or 999}">{a["place"] or "–"}</td>'
-        + f"<td>{mark(a['run'])}{html.escape(a['model'])}</td><td>{html.escape(a['effort'])}</td>"
+        + (f"<td>{mark(a['run'])}<b>{html.escape(a['model'])}</b></td><td><b>{html.escape(a['effort'])}</b></td>" if a.get("bold") else
+           f"<td>{mark(a['run'])}{html.escape(a['model'])}</td><td>{html.escape(a['effort'])}</td>")
         + "".join(f'<td class="n" data-v="{v}">{text}</td>' for v, text in (
             (a["silent"], num(a["silent"], lang)), (a["all"], num(a["all"], lang)),
             (a["flagged"], num(a["flagged"], lang) + words["percent"]),
@@ -280,7 +287,7 @@ def chart_embed(lang: str) -> str:
 <div class="hb-chart dash-skeleton" data-draw="chart-test" data-source="results"></div>
 </div>
 <p class="hb-note">{words["embed_note"].format(n=len(configurations(lang)))}</p>
-<noscript><img src="{root}{picture("cost-vs-silent.png", lang)}" alt="{words["embed_alt"]}"></noscript>
+<noscript><img src="{root}{picture("december/cost-vs-silent.png", lang)}" alt="{words["embed_alt"]}"></noscript>
 </div>
 <script src="{root}assets/chart.js"></script>"""
 
@@ -301,8 +308,10 @@ def source(name: str, lang: str) -> tuple[str, str]:
 def article(name: str, slug: str, lang: str) -> None:
     words = LANGS[lang]
     text, title = source(name, lang)
-    main = json.loads((ROOT / "data/main-table.json").read_text(encoding="utf-8"))["main"]
-    rows = [a for a in configurations(lang) if a["run"] in main]
+    tables = json.loads((ROOT / "data/main-table.json").read_text(encoding="utf-8"))
+    new = tables.get("new", {}).get(name, [])                       # the models an article is about stand in bold
+    rows = [a | {"bold": a["run"].rpartition("-")[0] in new} for a in configurations(lang)
+            if a["run"] in tables[name if name in tables else "main"]]
     body = markdown.markdown(text.replace(CUT, '<div id="more"></div>'), extensions=["tables", "fenced_code"])
     body = body.replace("<p>{{TABLE}}</p>", table(rows, lang))
     charted = "<p>{{CHART}}</p>" in body

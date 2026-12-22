@@ -1,10 +1,10 @@
 # Which model reads old Russian records best: a test of LLM configurations on 18th-19th century handwriting
 
-> New models came out in December, and the advice on which Claude model to take has changed. See the [new article](../december/).
+> **Update, 22 December.** New models came out, and my advice has changed. Claude Opus 5.6 at medium now leaves the fewest unnoticed errors: 1.5 per 100 names against 3.6 for Gemini 4 Carbon at low, for almost the same money. Carbon itself doubled in price on 1 December, so it is now three to four times cheaper than Fable 5.2 and Neon, not six to eight. The text and the findings' charts are from November: what is out of date is struck through, what has changed is marked by dated inserts, and the table and the interactive chart are up to date. More on the new models in the [new article](../december/).
 
 ![A revision list of 1850: Nastasya is written twice, the models read Natalya](../img/cover.jpg)
 
-This article answers one question: which LLM reads old Russian handwritten documents best. I measured how the leading models perform on a specially selected set of records and compared them by the number of reading errors and by cost. The best result came from Gemini 4 Carbon at low effort: it leaves as few unnoticed reading errors as Claude Fable 5.2 and Gemini 4 Neon, and costs three to four times less.
+This article answers one question: which LLM reads old Russian handwritten documents best. I measured how the leading models perform on a specially selected set of records and compared them by the number of reading errors and by cost. <s>The best result came from Gemini 4 Carbon at low effort: it leaves as few unnoticed reading errors as Claude Fable 5.2 and Gemini 4 Neon, and costs six to eight times less.</s> Updated 22 December: Claude Opus 5.6 at medium now leaves the fewest unnoticed errors.
 
 ## Why this matters
 
@@ -68,25 +68,35 @@ The confidence intervals are computed by resampling the records (bootstrap). The
 
 ## Results: models and effort
 
-So far I have tested 57 configurations. In December Gemini Helium and GPT-6.3 Astra joined them: both read twice at low and medium, Helium once at high. Below is the top of the table, sorted by silent errors. The full table is on a [separate page](../chart/#table).
+So far I have tested <s>52</s> 69 configurations. Below is the top of the table, sorted by silent errors. The full table is on a [separate page](../chart/#table).
 
-For the price I used the cheapest price available for each model (for example, through the batch API). The prices are those of 20 December, for the older rows too. On 1 December Google [doubled the prices](https://ai.google.dev/gemini-api/docs/pricing) of Gemini 4 Argon and Carbon, so their rows cost twice as much as in the first version of this article: Carbon low now costs $1.21 per 100 records, not $0.60. From 1 January Gemini 3.8 Flash goes up as well. Qwen4 Max is now priced at its ordinary rate, $2.18 instead of $1.09: it has no batch API.
+For the price I used the cheapest price available for each model (for example, through the batch API). <s>The prices are those of November.</s> From 1 December Google [doubles the prices](https://ai.google.dev/gemini-api/docs/pricing) of Gemini 4 Argon and Carbon, and from 1 January of Gemini 3.8 Flash as well.
+
+> **Update, 22 December.** There are now 69 configurations. Claude Opus 5.6, Claude Sonnet 5.6, Gemini Helium and GPT-6.3 Astra joined them, all read twice, and the xhigh level of Sonnet 5.5, read once. The table below includes them. Its prices are those of 20-22 December, for the older rows too: Carbon low costs $1.21 per 100 records, not $0.60, and Qwen4 Max is priced at its ordinary rate, $2.18 instead of $1.09, because it has no batch API. With Opus 5.6 max, 6 answers out of 334 were cut off at the length limit and count as errors; without them it has 1.8 silent errors.
 
 {{TABLE}}
 
 ## What follows from all this?
 
-**1. Three configurations read noticeably better than the rest.** Gemini 4 Carbon at low, Claude Fable 5.2 at high and Gemini 4 Neon at medium leave 3.6-4.1 silent errors per 100 names. The next group leaves 4.9-8: the new Gemini Helium medium, Carbon medium, Neon low, Fable 5.2 low and medium, GPT-6.3 Astra low and medium, Opus 5.5 high and xhigh, Argon and Fable 5.1. Every configuration in the table except Helium high was read twice, and the table shows the mean of the two runs. The three leaders hardly differ from one another. Helium medium comes closest to them, but it too trails Carbon low by more than the noise. Helium high made 3.7 silent errors in its one run, like Carbon low, but it costs $8.33 per 100 records, seven times more. One run is too few to call it a leader.
+**1. <s>Three configurations read noticeably better than the rest.</s>** Gemini 4 Carbon at low, Claude Fable 5.2 at high and Gemini 4 Neon at medium leave 3.6-4.1 silent errors per 100 names. The next group leaves 5-8: Carbon medium, Neon low, Fable 5.2 low and medium, Opus 5.5 high and xhigh, Argon and Fable 5.1. Every configuration in the table was read twice, and the table shows the mean of the two runs. <s>The three leaders hardly differ from one another.</s>
 
 ![Three configurations read noticeably better than the rest](../img/leaders.png)
 
-**2. At the same quality the price differs three- to fourfold.** Carbon low costs $1.21 per 100 records. Fable 5.2 high costs $3.95, Neon medium $4.75. In the first version of this article the gap was eightfold, but in December Carbon's price doubled.
+> **Update, 22 December.** The leaders have changed. Every level of Opus 5.6 except max leaves 1.5-1.8 silent errors, Sonnet 5.6 from 2.3 to 3.8. Gemini Helium at high makes 3.8, about as many as Carbon low, but costs $8.52 per 100 records, seven times more. GPT-6.3 Astra makes 5.5-6.0.
 
-![At the same quality the price differs three- to fourfold](../img/leaders-price.png)
+**2. <s>At the same quality the price differs eightfold.</s>** Carbon low costs <s>$0.60</s> $1.21 per 100 records. Fable 5.2 high costs $3.95, Neon medium $4.75. <s>From December Carbon will cost $1.20, and the gap will shrink to three or four times.</s>
 
-**3. The leaders differ in the share of flagged fields.** Argon flags 5-7% of the fields, Carbon and Neon 10-13%, Opus and Fable about a quarter. After Argon a person has the least to check. On the other hand, Argon medium leaves 3 more silent errors than Carbon low. The new GPT-6.3 Astra flags more than a third of the fields, the most at the top of the table; Helium medium about 19%.
+![At the same quality the price differs eightfold](../img/leaders-price.png)
+
+> **Update, 20 December.** Carbon went up in price, and the gap shrank to three or four times: $1.21 against $3.95 for Fable 5.2 high and $4.75 for Neon medium.
+>
+> **Update, 22 December.** Opus 5.6 medium costs $1.14, slightly less than Carbon low.
+
+**3. The leaders differ in the share of flagged fields.** Argon flags 5-7% of the fields, Carbon and Neon 10-13%, Opus and Fable about a quarter. After Argon a person has the least to check. On the other hand, Argon medium leaves 3 more silent errors than Carbon low.
 
 ![The leaders differ in the share of flagged fields](../img/leaders-flagged.png)
+
+> **Update, 22 December.** The Gemini 4 models still flag the fewest fields. Opus 5.6 medium flags 26% of them, twice as many as Carbon low, Sonnet 5.6 from 22 to 25%, Helium 19% at medium and 23% at high. GPT-6.3 Astra flags about a third, more than any other model at the top of the table.
 
 **4. Effort does not help every model.**
 
@@ -97,33 +107,37 @@ For the price I used the cheapest price available for each model (for example, t
 - With Carbon, medium costs six times more and reads no better than low.
 - With Neon, medium is a little better than low.
 - GPT-6.1 Terra leaves the fewest silent errors with reasoning turned off, but then a third of the fields are flagged.
-- With Sonnet effort changes little.
-- With Gemini Helium, medium is noticeably better than low: 4.9 silent errors against 7.2, and it costs twice as much, $1.77 against $0.80. High is better than medium by another 1.3 errors, but costs five times more, $8.33.
-- With GPT-6.3 Astra, low and medium differ within the noise.
+- With Sonnet 5.5 effort changes little.
 
 ![Effort does not help every model](../img/effort-levels.png)
 
-**5. A new generation gives more than effort.** The previous Opus 5, at the same price, leaves 6-9 more silent errors than Opus 5.5 at every effort level. Opus 5 at xhigh reads no better than Opus 5.5 at low: their difference is within the noise. The same holds for OpenAI. GPT-6.2 Sol, released in November, makes 8.9 silent errors at high against 16.9 for GPT-6.1 Sol, and costs half as much. And for Google: Gemini 3.1 Pro, the senior model of the previous generation, makes 20 silent errors at low, while Gemini 4 Argon and Carbon at the same level and for the same money make 8 and 4.
+> **Update, 22 December.** With Opus 5.6 effort hardly affects silent errors: low, medium, high and xhigh differ within the noise. Sonnet 5.6 makes 2.3 at xhigh against 3.8 at low, but costs almost three times more. With Gemini Helium silent errors fall at every level from low to high, 7.2, 4.9 and 3.8, while the price rises from $0.80 to $8.52. With GPT-6.3 Astra silent errors at all three levels differ within the noise.
 
-The December models bear this out. GPT-6.3 Astra makes 5.5 silent errors at medium against 11.8 for GPT-6.2 Astra, and 6.0 at low against 17.6. Gemini Helium makes 7.2 at low against 9.1 for Hydrogen: better, but by less than the 2.5-error threshold I wrote down in advance.
+**5. A new generation gives more than effort.** The previous Opus 5, at the same price, leaves 6-9 more silent errors than Opus 5.5 at every effort level. Opus 5 at xhigh reads no better than Opus 5.5 at low: their difference is within the noise. The same holds for OpenAI. GPT-6.2 Sol, released in November, makes 8.9 silent errors at high against 16.9 for GPT-6.1 Sol, and costs half as much. And for Google: Gemini 3.1 Pro, the senior model of the previous generation, makes 20 silent errors at low, while Gemini 4 Argon and Carbon at the same level <s>and for the same money</s> make 8 and 4.
 
 ![A new generation gives more than effort](../img/generations.png)
+
+> **Update, 22 December.** The December models bear this out. Opus 5.6 at high makes 1.6 silent errors against 7.3 for Opus 5.5, GPT-6.3 Astra at medium 5.5 against 11.8 for GPT-6.2 Astra. Only Gemini Helium gains little: 7.2 at low against 9.1 for Hydrogen, less than the 2.5-error threshold I wrote down in advance.
 
 **6. Price does not predict quality.**
 
 - Fable 5.1 costs 2-2.5 times more than Opus 5.5 high and reads the same.
 - GPT-6.1 Sol makes 17 silent errors for $3.53.
-- GPT-6.2 Astra medium at $3.24 reads no better than GPT-6.2 Sol medium at $0.94. The new GPT-6.3 Astra medium at $2.21 makes half as many errors.
-- Carbon medium at $7.21 makes 5.0 silent errors, Carbon low at $1.21 makes 3.6.
-- Gemini 4 Hydrogen low at $0.79 makes 9 silent errors, two and a half times more than Carbon low at $1.21.
-- Alibaba's flagship Qwen4 Max at high makes 21 silent errors, as many as Sonnet at low.
+- GPT-6.2 Astra medium at $3.24 reads no better than GPT-6.2 Sol medium at $0.94.
+- Carbon medium at <s>$3.60</s> $7.21 makes 5.0 silent errors, Carbon low at <s>$0.60</s> $1.21 makes 3.6.
+- <s>Gemini 4 Hydrogen low at $0.79 makes 9 silent errors, two and a half times more than Carbon low at $0.60.</s>
+- Alibaba's flagship Qwen4 Max at high makes 21 silent errors, as many as Sonnet 5.5 at low.
 - Grok 4.7 makes 28. On the debug sample Grok was weak at every level, so I took only the cheapest one into the main run.
+
+> **Update, 20 December.** Carbon's prices in this list are corrected: it doubled in price on 1 December.
+>
+> **Update, 22 December.** The finding holds. GPT-6.3 Astra high makes 5.7 silent errors for $4.43, and Opus 5.6 medium makes 1.5 for $1.14. The chart below already has all the configurations, the December ones included.
 
 {{CHART}}
 
 **7. Small models are not fit for this task.** Haiku makes 33-52 silent errors per 100 names, GPT-6 Luna 52-54. That is every second or third name.
 
-**8. The models available through OpenRouter read poorly.** In December I checked four more models that take images: Qwen4 35B-A3B, DeepSeek V4.1 Flash, GLM 5.4 and Kimi K3.1 Pro. A model went into the main run if it left fewer than 12 silent errors per 100 names on the debug sample. None did, so below are their rows from the debug sample of 20 records only. The intervals on 20 records are wide, but these models trail the leaders several times over. They are priced at the ordinary rate: there is no batch API through OpenRouter.
+**8. The models available through OpenRouter read poorly (added 20 December).** In December I checked four more models that take images: Qwen4 35B-A3B, DeepSeek V4.1 Flash, GLM 5.4 and Kimi K3.1 Pro. A model went into the main run if it left fewer than 12 silent errors per 100 names on the debug sample. None did, so below are their rows from the debug sample of 20 records only. The intervals on 20 records are wide, but these models trail the leaders several times over. They are priced at the ordinary rate: there is no batch API through OpenRouter.
 
 | Model | effort | Silent errors | $ per 100 records |
 |---|---|---|---|
@@ -138,16 +152,28 @@ The December models bear this out. GPT-6.3 Astra makes 5.5 silent errors at medi
 
 \* DeepSeek was not read on its maker's endpoint: that one may train on the data sent to it, so I took DeepInfra's endpoint, where the model is quantized to fp8. At high DeepSeek ran out of room before answering on 6 of the 20 records.
 
+**9. The new Claude models read best of all (added 22 December).** Claude Opus 5.6 at medium leaves 1.5 silent errors per 100 names, the fewest in this test. But by my estimate proofreading is still faster after Carbon low, because it flags half as many fields. How the new models read at every level is in the [new article](../december/).
+
+![Opus 5.6 leaves the fewest silent errors](../img/december/leaders.png)
+
 ## Conclusion
 
 What I would recommend for reading Russian manuscripts of the 19th century, based on my measurements:
 
-- Take Gemini 4 Carbon at low. It leaves as few unnoticed errors as Fable 5.2 high and Neon medium, and those cost three to four times more.
-- Argon medium flagged the fewest fields, but Google retired it on 15 December, and its requests are now answered by Carbon. The Argon row stays in the table as a measurement.
-- Among the Claude models take Fable 5.2 high or Opus 5.5 high. They flag twice as many fields as Carbon low and cost two to three times more.
-- Among the OpenAI models take GPT-6.3 Astra at low: medium is no better. It flags more than a third of the fields.
-- Do not pay for effort above low with Carbon: it will not get better.
-- Do not use small models or the models from OpenRouter at all.
-- Proofread in any case: the best configurations still leave 4-7 unnoticed errors per 100 names.
+- Take Gemini 4 Carbon at low. It leaves as few unnoticed errors as Fable 5.2 high and Neon medium<s>, and those cost six to eight times more</s>.
+- <s>If there should be fewer flags, take Argon medium.</s>
+- <s>Among the Claude models take Fable 5.2 high or Opus 5.5 high. They flag four times as many fields as Argon and cost four to six times more.</s>
+- Do not pay for effort above low with Carbon <s>or above medium with Argon</s>: it will not get better.
+- Do not use small models at all.
+- Proofread in any case<s>: the best configurations still leave 4-7 unnoticed errors per 100 names</s>.
+
+> **Update, 22 December.** What I recommend now:
+>
+> - Take Claude Opus 5.6 at medium or Gemini 4 Carbon at low. Opus leaves fewer unnoticed errors, but Carbon flags half as many fields. They cost almost the same.
+> - Move from Fable 5.2 and Opus 5.5 to Opus 5.6: it makes fewer errors and costs less.
+> - Do not take Argon any more: Google retired it on 15 December, and its requests are now answered by Carbon. The Argon row stays in the table as a measurement.
+> - Among the OpenAI models take GPT-6.3 Astra at low: medium and high leave no fewer silent errors.
+> - Do not use the models from OpenRouter, nor the small ones.
+> - Proofreading is still needed: even the best configurations leave 1.5-4 unnoticed errors per 100 names.
 
 The test runs on ready-made frames of a single record, so in real conditions the results may be lower or higher. The set I ran the tests on comes from my corpus. Its records are stored as code in a DSL, and all the tools for it are collected in the [verso](https://github.com/verso-genealogy/verso) library. The records of five villages from this corpus are in open repositories: [Kirillovo](https://github.com/dmalch/kirillovo-records), [Zhuravkino](https://github.com/dmalch/zhuravkino-records), [Dmitrievy Gory](https://github.com/dmalch/dmitrievy-gory-records), [Maryino](https://github.com/dmalch/marino-records) and [Nizhnyaya Vereya](https://github.com/dmalch/nizhnyaya-vereya-records).

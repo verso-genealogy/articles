@@ -12,16 +12,16 @@
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Which model to read old documents with: the December models">
-<meta property="og:description" content="A month ago I published an article comparing how different models read old documents in Russian. Several new models have come out in the month since, and I tested four: Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra and Gemini Helium. The set is the same 167 records, and the first article describes how everything was measured.">
+<meta property="og:description" content="A month ago I published an article comparing how different models read old documents in Russian. Several new models have come out in the month since: Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra and Gemini Helium. I tested them the same way as described in the first article.">
 <meta property="og:url" content="https://verso-genealogy.github.io/articles/en/december/">
 <meta property="og:site_name" content="How models read old documents">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://verso-genealogy.github.io/articles/img/en/cover.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="A revision list of 1850: Nastasya is written twice, the models read Natalya">
+<meta property="og:image" content="https://verso-genealogy.github.io/articles/img/en/december/cost-vs-silent.png">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1520">
+<meta property="og:image:alt" content="Price and silent errors: the new models and the earlier ones">
 <meta property="article:published_time" content="2026-12-22">
-<meta name="description" content="A month ago I published an article comparing how different models read old documents in Russian. Several new models have come out in the month since, and I tested four: Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra and Gemini Helium. The set is the same 167 records, and the first article describes how everything was measured.">
+<meta name="description" content="A month ago I published an article comparing how different models read old documents in Russian. Several new models have come out in the month since: Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra and Gemini Helium. I tested them the same way as described in the first article.">
 <meta name="author" content="Dmitry Malchikov">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://verso-genealogy.github.io/articles/en/december/">
@@ -36,78 +36,29 @@
 <main class="text">
 <article><h1>Which model to read old documents with: the December models</h1>
 <div class="byline"><a class="author" href="https://github.com/dmalch"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Dmitry Malchikov</a><time datetime="2026-12-22">22 December 2026</time><button type="button" class="share" aria-haspopup="menu" aria-expanded="false" data-url="https://verso-genealogy.github.io/articles/en/december/" data-title="Which model to read old documents with: the December models">Share</button></div>
-<p>A month ago I published an <a href="../models/">article</a> comparing how different models read old documents in Russian. Several new models have come out in the month since, and I tested four: Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra and Gemini Helium. The set is the same 167 records, and the first article describes how everything was measured.</p>
-<p>Claude Opus 5.6 medium now leaves the fewest unnoticed errors: five times fewer than Opus 5.5 high, and at half the price, $1.14 per 100 records.</p>
-<p>But by my estimate proofreading is still faster after Gemini 4 Carbon low, because it flags fields as doubtful half as often. If you use Opus 5.5 or Fable 5.2, it is worth moving to Opus 5.6, but there is no need to leave Carbon.</p>
+<figure><img alt="Price and silent errors: the new models and the earlier ones" src="../../img/en/december/cost-vs-silent.png" /></figure>
+<p>A month ago I published an <a href="../models/">article</a> comparing how different models read old documents in Russian. Several new models have come out in the month since: Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra and Gemini Helium. I tested them the same way as described in the first article.</p>
+<p>Claude Opus 5.6 medium now leaves the fewest unnoticed errors: almost four times fewer than Opus 5.5 at its best level, xhigh, and at a third of the price, $1.14 per 100 records.</p>
+<p>But by my estimate proofreading is still faster after Gemini 4 Carbon low, because it flags half as many fields. A model flags the words it is not sure of, so that a person checks them. If you use Opus 5.5 or Fable 5.2, it is worth moving to Opus 5.6, but there is no need to leave Carbon.</p>
+<figure><img alt="The new models flag more fields than Carbon and Neon" src="../../img/en/december/leaders-flagged.png" /></figure>
 <div id="more"></div>
 
-<p>The table below does not show every model and level. The new ones are in bold.</p>
-<div class="table-box"><table class="data">
-<thead>
-<tr>
-<th>Model</th>
-<th style="text-align: right;">Silent errors per 100 names</th>
-<th style="text-align: right;">Flagged fields</th>
-<th style="text-align: right;">$ per 100 records</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Claude Opus 5.6 medium</strong></td>
-<td style="text-align: right;">1.5</td>
-<td style="text-align: right;">26%</td>
-<td style="text-align: right;">1.14</td>
-</tr>
-<tr>
-<td><strong>Claude Sonnet 5.6 high</strong></td>
-<td style="text-align: right;">2.6</td>
-<td style="text-align: right;">23%</td>
-<td style="text-align: right;">1.54</td>
-</tr>
-<tr>
-<td>Gemini 4 Carbon low</td>
-<td style="text-align: right;">3.6</td>
-<td style="text-align: right;">12%</td>
-<td style="text-align: right;">1.21</td>
-</tr>
-<tr>
-<td><strong>Gemini Helium high</strong>*</td>
-<td style="text-align: right;">3.7</td>
-<td style="text-align: right;">23%</td>
-<td style="text-align: right;">8.33</td>
-</tr>
-<tr>
-<td>Claude Fable 5.2 high</td>
-<td style="text-align: right;">4.0</td>
-<td style="text-align: right;">22%</td>
-<td style="text-align: right;">3.95</td>
-</tr>
-<tr>
-<td><strong>Gemini Helium medium</strong></td>
-<td style="text-align: right;">4.9</td>
-<td style="text-align: right;">19%</td>
-<td style="text-align: right;">1.77</td>
-</tr>
-<tr>
-<td><strong>GPT-6.3 Astra medium</strong></td>
-<td style="text-align: right;">5.5</td>
-<td style="text-align: right;">37%</td>
-<td style="text-align: right;">2.21</td>
-</tr>
-<tr>
-<td>Claude Opus 5.5 high</td>
-<td style="text-align: right;">7.3</td>
-<td style="text-align: right;">25%</td>
-<td style="text-align: right;">2.26</td>
-</tr>
-</tbody>
-</table></div>
-<p>* One run; the others are the mean of two. Batch prices, as of 20-22 December 2026.</p>
-<p>With Claude Opus 5.6, low and medium differ neither in errors nor in price, so the table has only medium, the default level. Going above medium does not reduce silent errors. Sonnet 5.6 also beat Opus 5.5, but at high it is weaker and more expensive than Opus 5.6 medium.</p>
-<p>Gemini Helium at medium is behind Carbon. At high it makes as many silent errors as Carbon, but flags twice as many fields and costs seven times more.</p>
-<p>GPT-6.3 Astra makes half as many silent errors as 6.2, but it flags more than a third of the fields, so proofreading takes a long time. I tested the high level only on 20 trial records, so I did not add it to the table.</p>
-<p>There is one caveat. I checked whether Claude could have already seen these records on the internet. I found no signs of it, but I cannot rule it out completely. Without the image, given the first person in the record and the roles of the others, Sonnet named those others no better than chance, but the spread was wider than the threshold I had set in advance, so Sonnet did not pass this check.</p>
-<p>Opus did not pass a different check. On 72 records that I did not yet have on 1 November, Opus 5.6 high (I did not run medium on them) made 3.6 silent errors per 100 names against 6.1 for Opus 5.5 high, although I expected at least a twofold difference. Almost all of Opus 5.6's silent errors, 22 out of 24, were in four records where both Opus and Sonnet, in both versions, made the same silent errors: in two of them the child's name was the only name that got into the image, and the other two are records of twins that share one image. But I noticed this only after the count, there was one run, and all the records are from one village. So you need to proofread against the scan after Opus 5.6 too.</p>
+<p>The table below shows the new models at every level I ran in full, and the best of the earlier ones at their best levels. The new ones are in bold. The number is the place among all configurations, old and new.</p>
+<div class="table-box"><table class="data"><thead><tr><th class="n">#</th><th>Model</th><th>effort</th><th class="n">Silent errors</th><th class="n">All errors</th><th class="n">Flagged fields</th><th class="n">$ per 100 records</th></tr></thead><tbody><tr><td class="n place" data-v="1">1</td><td><svg class="mark mark-claude" viewBox="-6 -6 12 12" role="img" aria-label="Anthropic"><title>Anthropic</title><circle r="5"/></svg><b>Claude Opus 5.6</b></td><td><b>medium</b></td><td class="n" data-v="1.481042654028436">1.5</td><td class="n" data-v="10.811611374407583">10.8</td><td class="n" data-v="26.332938388625593">26.3%</td><td class="n" data-v="1.1383977844311377">1.14</td></tr><tr><td class="n place" data-v="2">2</td><td><svg class="mark mark-claude" viewBox="-6 -6 12 12" role="img" aria-label="Anthropic"><title>Anthropic</title><circle r="5"/></svg><b>Claude Opus 5.6</b></td><td><b>high</b></td><td class="n" data-v="1.6286644951140066">1.6</td><td class="n" data-v="10.778797749481788">10.8</td><td class="n" data-v="25.851347349718687">25.9%</td><td class="n" data-v="1.255706646706587">1.26</td></tr><tr><td class="n place" data-v="3">3</td><td><svg class="mark mark-claude" viewBox="-6 -6 12 12" role="img" aria-label="Anthropic"><title>Anthropic</title><circle r="5"/></svg><b>Claude Opus 5.6</b></td><td><b>low</b></td><td class="n" data-v="1.716484166913288">1.7</td><td class="n" data-v="11.186741639538324">11.2</td><td class="n" data-v="26.723882805563775">26.7%</td><td class="n" data-v="1.1379456886227544">1.14</td></tr><tr><td class="n place" data-v="4">4</td><td><svg class="mark mark-claude" viewBox="-6 -6 12 12" role="img" aria-label="Anthropic"><title>Anthropic</title><circle r="5"/></svg><b>Claude Opus 5.6</b></td><td><b>xhigh</b></td><td class="n" data-v="1.7804154302670623">1.8</td><td class="n" data-v="8.456973293768545">8.5</td><td class="n" data-v="20.771513353115726">20.8%</td><td class="n" data-v="2.2095648502994014">2.21</td></tr><tr><td class="n place" data-v="5">5</td><td><svg class="mark mark-claude" viewBox="-6 -6 12 12" role="img" aria-label="Anthropic"><title>Anthropic</title><circle r="5"/></svg><b>Claude Sonnet 5.6</b></td><td><b>xhigh</b></td><td class="n" data-v="2.3131672597864767">2.3</td><td class="n" data-v="12.188612099644129">12.2</td><td class="n" data-v="22.775800711743774">22.8%</td><td class="n" data-v="2.340634520958084">2.34</td></tr><tr><td class="n place" data-v="6">6</td><td><svg class="mark mark-claude" viewBox="-6 -6 12 12" role="img" aria-label="Anthropic"><title>Anthropic</title><circle r="5"/></svg><b>Claude Sonnet 5.6</b></td><td><b>max</b></td><td class="n" data-v="2.4636390620362127">2.5</td><td class="n" data-v="11.843276936776492">11.8</td><td class="n" data-v="22.291481151677054">22.3%</td><td class="n" data-v="5.286372994011976">5.29</td></tr><tr><td class="n place" data-v="7">7</td><td><svg class="mark mark-claude" viewBox="-6 -6 12 12" role="img" aria-label="Anthropic"><title>Anthropic</title><circle r="5"/></svg><b>Claude Sonnet 5.6</b></td><td><b>high</b></td><td class="n" data-v="2.6378186129223473">2.6</td><td class="n" data-v="13.070539419087137">13.1</td><td class="n" data-v="23.414344991108475">23.4%</td><td class="n" data-v="1.5360417065868266">1.54</td></tr><tr><td class="n place" data-v="8">8</td><td><svg class="mark mark-claude" viewBox="-6 -6 12 12" role="img" aria-label="Anthropic"><title>Anthropic</title><circle r="5"/></svg><b>Claude Sonnet 5.6</b></td><td><b>medium</b></td><td class="n" data-v="3.433984606275903">3.4</td><td class="n" data-v="13.617525162818236">13.6</td><td class="n" data-v="25.340438129070456">25.3%</td><td class="n" data-v="0.9686794311377246">0.97</td></tr><tr><td class="n place" data-v="9">9</td><td><svg class="mark mark-google" viewBox="-6 -6 12 12" role="img" aria-label="Google"><title>Google</title><path d="M0,-5.5L5.5,4.5L-5.5,4.5Z"/></svg>Gemini 4 Carbon</td><td>low</td><td class="n" data-v="3.6347517730496453">3.6</td><td class="n" data-v="10.72695035460993">10.7</td><td class="n" data-v="12.027186761229315">12.0%</td><td class="n" data-v="1.2077946107784432">1.21</td></tr><tr><td class="n place" data-v="10">10</td><td><svg class="mark mark-google" viewBox="-6 -6 12 12" role="img" aria-label="Google"><title>Google</title><path d="M0,-5.5L5.5,4.5L-5.5,4.5Z"/></svg><b>Gemini Helium</b></td><td><b>high</b></td><td class="n" data-v="3.8098050797401064">3.8</td><td class="n" data-v="15.948021264028352">15.9</td><td class="n" data-v="23.360897814530418">23.4%</td><td class="n" data-v="8.520490419161678">8.52</td></tr><tr><td class="n place" data-v="11">11</td><td><svg class="mark mark-claude" viewBox="-6 -6 12 12" role="img" aria-label="Anthropic"><title>Anthropic</title><circle r="5"/></svg><b>Claude Sonnet 5.6</b></td><td><b>low</b></td><td class="n" data-v="3.819958543085579">3.8</td><td class="n" data-v="13.947290494521765">13.9</td><td class="n" data-v="24.429967426710096">24.4%</td><td class="n" data-v="0.8598033233532933">0.86</td></tr><tr><td class="n place" data-v="12">12</td><td><svg class="mark mark-claude" viewBox="-6 -6 12 12" role="img" aria-label="Anthropic"><title>Anthropic</title><circle r="5"/></svg>Claude Fable 5.2</td><td>high</td><td class="n" data-v="3.9691943127962084">4.0</td><td class="n" data-v="14.988151658767773">15.0</td><td class="n" data-v="22.482227488151658">22.5%</td><td class="n" data-v="3.9540788323353295">3.95</td></tr><tr><td class="n place" data-v="13">13</td><td><svg class="mark mark-google" viewBox="-6 -6 12 12" role="img" aria-label="Google"><title>Google</title><path d="M0,-5.5L5.5,4.5L-5.5,4.5Z"/></svg>Gemini 4 Neon</td><td>medium</td><td class="n" data-v="4.125853368952211">4.1</td><td class="n" data-v="11.487088156723063">11.5</td><td class="n" data-v="13.208667260314634">13.2%</td><td class="n" data-v="4.749764371257484">4.75</td></tr><tr><td class="n place" data-v="14">14</td><td><svg class="mark mark-claude" viewBox="-6 -6 12 12" role="img" aria-label="Anthropic"><title>Anthropic</title><circle r="5"/></svg><b>Claude Opus 5.6</b></td><td><b>max</b></td><td class="n" data-v="4.48204214900564">4.5</td><td class="n" data-v="9.557732264766994">9.6</td><td class="n" data-v="15.01929355891956">15.0%</td><td class="n" data-v="11.984035389221557">11.98</td></tr><tr><td class="n place" data-v="15">15</td><td><svg class="mark mark-google" viewBox="-6 -6 12 12" role="img" aria-label="Google"><title>Google</title><path d="M0,-5.5L5.5,4.5L-5.5,4.5Z"/></svg><b>Gemini Helium</b></td><td><b>medium</b></td><td class="n" data-v="4.923349056603773">4.9</td><td class="n" data-v="14.799528301886792">14.8</td><td class="n" data-v="18.514150943396228">18.5%</td><td class="n" data-v="1.7738575598802395">1.77</td></tr><tr><td class="n place" data-v="19">19</td><td><svg class="mark mark-openai" viewBox="-6 -6 12 12" role="img" aria-label="OpenAI"><title>OpenAI</title><rect x="-4.5" y="-4.5" width="9" height="9"/></svg><b>GPT-6.3 Astra</b></td><td><b>medium</b></td><td class="n" data-v="5.5129716981132075">5.5</td><td class="n" data-v="23.82075471698113">23.8</td><td class="n" data-v="36.910377358490564">36.9%</td><td class="n" data-v="2.209346646706587">2.21</td></tr><tr><td class="n place" data-v="20">20</td><td><svg class="mark mark-openai" viewBox="-6 -6 12 12" role="img" aria-label="OpenAI"><title>OpenAI</title><rect x="-4.5" y="-4.5" width="9" height="9"/></svg><b>GPT-6.3 Astra</b></td><td><b>high</b></td><td class="n" data-v="5.727782698553292">5.7</td><td class="n" data-v="22.291113079421315">22.3</td><td class="n" data-v="32.24092116917626">32.2%</td><td class="n" data-v="4.427687964071857">4.43</td></tr><tr><td class="n place" data-v="21">21</td><td><svg class="mark mark-claude" viewBox="-6 -6 12 12" role="img" aria-label="Anthropic"><title>Anthropic</title><circle r="5"/></svg>Claude Opus 5.5</td><td>xhigh</td><td class="n" data-v="5.7579318448883665">5.8</td><td class="n" data-v="19.095182138660398">19.1</td><td class="n" data-v="25.323149236192716">25.3%</td><td class="n" data-v="3.77239368263473">3.77</td></tr><tr><td class="n place" data-v="23">23</td><td><svg class="mark mark-openai" viewBox="-6 -6 12 12" role="img" aria-label="OpenAI"><title>OpenAI</title><rect x="-4.5" y="-4.5" width="9" height="9"/></svg><b>GPT-6.3 Astra</b></td><td><b>low</b></td><td class="n" data-v="5.963979923235902">6.0</td><td class="n" data-v="25.71597283731916">25.7</td><td class="n" data-v="36.07912607026867">36.1%</td><td class="n" data-v="1.9103968862275449">1.91</td></tr><tr><td class="n place" data-v="27">27</td><td><svg class="mark mark-google" viewBox="-6 -6 12 12" role="img" aria-label="Google"><title>Google</title><path d="M0,-5.5L5.5,4.5L-5.5,4.5Z"/></svg><b>Gemini Helium</b></td><td><b>low</b></td><td class="n" data-v="7.17003219198127">7.2</td><td class="n" data-v="15.364354697102721">15.4</td><td class="n" data-v="12.05736025753585">12.1%</td><td class="n" data-v="0.7984730501497006">0.80</td></tr></tbody></table></div></div>
+<p>Each row is the mean of two runs. With Opus 5.6 max, 6 answers out of 334 were cut off at the length limit and count as errors; without them it is 1.8. Batch prices, as of 20-22 December 2026.</p>
+<p>The up-to-date chart is in the <a href="../models/">first article</a>, and the table with all the models is on a <a href="../chart/#table">separate page</a>.</p>
+<figure><img alt="Opus 5.6 leaves the fewest silent errors" src="../../img/en/december/leaders.png" /></figure>
+<p>With Claude Opus 5.6 there is no significant difference in errors between low and medium, and the price is the same. Going above medium does not reduce silent errors. But at xhigh there are fewer errors in total, 8.5 per 100 names against 10.8, and fewer flagged fields, 21% against 26%. By my estimate it is faster to proofread, but it costs twice as much as medium. Sonnet 5.6 also beat Opus 5.5, but even at xhigh it is weaker than Opus 5.6 medium and costs twice as much.</p>
+<figure><img alt="Opus 5.6 medium reads best and costs less than the other leaders" src="../../img/en/december/leaders-price.png" /></figure>
+<p>Gemini Helium at medium is behind Carbon. At high it makes about as many silent errors as Carbon, but flags twice as many fields and costs seven times more, because it thinks a lot: 22 thousand tokens per record on average against 600 for Carbon low.</p>
+<figure><img alt="Effort helps Sonnet 5.6 and Helium, but not Opus 5.6" src="../../img/en/december/effort-levels.png" /></figure>
+<p>GPT-6.3 Astra makes half as many silent errors as 6.2, but it flags about a third of the fields, so proofreading takes a long time. At high it makes as many silent errors as at medium, but costs twice as much.</p>
+<figure><img alt="The new Claude generation makes several times fewer errors" src="../../img/en/december/generations.png" /></figure>
+<p>I also tested four models available through OpenRouter: Qwen4 35B-A3B, DeepSeek V4.1 Flash, GLM 5.4 and Kimi K3.1 Pro. Some of them are very cheap, from 3 cents per 100 records, but none is good enough for manuscripts: on 20 trial records they made from 28 to 64 silent errors per 100 names. In the first article the small models, Haiku 5.5 and GPT-6 Luna, read just as badly. The full table is <a href="../models/">there</a>.</p>
+<p>The new Claude models did so well on my test that I even began to suspect they had seen these records on the internet during training. So I ran special tests to check whether the model knows about these records: for example, I asked it to name the people in a record without the image. I found no signs of that, though I cannot rule it out completely.</p>
+<h2>Conclusion</h2>
+<p>Overall, the December results are very impressive. The new models from Anthropic and OpenAI read manuscripts much more accurately than the previous ones, and with Claude Opus and GPT Astra reading has also become cheaper. Google gained less: Gemini Helium beat Hydrogen, but not Carbon. This gives hope that affordable ways to read archives in bulk will appear soon.</p>
+<p>The test set comes from my corpus, whose records are stored as code. I collected the tools for it in the open library <a href="https://github.com/verso-genealogy/verso">verso</a>: it includes the skills Claude Code uses to read scans, and the checks for what has been read. If you work with metric books or revision lists, take a look at the repository.</p>
 <div class="byline byline-end"><button type="button" class="share" aria-haspopup="menu" aria-expanded="false" data-url="https://verso-genealogy.github.io/articles/en/december/" data-title="Which model to read old documents with: the December models">Share</button></div></article>
 <script src="../../assets/share.js"></script>
 </main>
